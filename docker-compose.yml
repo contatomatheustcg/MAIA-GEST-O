@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mariadb:10.11
+    container_name: painel-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: painel
+      MYSQL_USER: painel
+      MYSQL_PASSWORD: painel123
+    ports:
+      - "3306:3306"
+    volumes:
+      - painel_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-upainel", "-ppainel123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  painel_mysql_data:

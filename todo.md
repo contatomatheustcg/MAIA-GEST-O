@@ -1,0 +1,72 @@
+# Project TODO
+
+- [x] Definir a navegação, o modelo de dados e o visual isométrico do sistema.
+- [x] Criar tabelas para produtos, lançamentos de produção, lançamentos de vendas e metas mensais.
+- [x] Implementar os procedimentos de consulta e cadastro com persistência no banco de dados.
+- [x] Criar tela de dashboard com KPIs de produção, vendas, receita e metas.
+- [x] Criar filtros globais por dia, semana, mês e intervalo personalizado.
+- [x] Exibir gráficos de evolução e comparativo de produção versus vendas no mesmo painel.
+- [x] Criar formulários de registro de produção e vendas vinculados a produtos e datas.
+- [x] Criar cadastro, edição e exclusão de produtos.
+- [x] Criar tabela de histórico com edição e exclusão de lançamentos.
+- [x] Criar gerenciamento de metas mensais de produção e vendas com progresso atualizado.
+- [x] Adicionar testes unitários para cálculos e procedimentos do sistema.
+- [x] Validar a interface em desktop e celular, revisar pendências e criar o checkpoint de entrega.
+- [x] Compartilhar o filtro de período entre o dashboard e o histórico, com opções de dia, semana, mês e intervalo personalizado.
+- [x] Garantir que o intervalo personalizado cubra integralmente as datas inicial e final selecionadas.
+- [x] Impedir a troca de tipo enquanto um lançamento existente estiver sendo editado.
+- [x] Analisar e aplicar integralmente as instruções do arquivo pasted_content.txt anexado pelo usuário.
+- [x] Redefinir a navegação e a identidade visual para a operação integrada da gráfica.
+- [x] Criar tabelas para OS, clientes, catálogo gráfico, acabamentos, etapas, expedições, materiais, consumo, metas, preços, comissões e auditoria.
+- [x] Expandir os papéis para Gestor, Supervisor, Vendedor, Operador de Impressão, Operador de Acabamento e Operador de Expedição.
+- [x] Implementar procedimentos protegidos e permissões de acesso por papel e etapa.
+- [x] Criar cadastro de OS com cliente, produto, medidas, material, acabamento, prazo, prioridade, vendedor, valor e observações.
+- [x] Criar módulo de clientes, produtos, acabamentos, preços e regras comerciais editáveis.
+- [x] Criar Kanban de Produção: Novo, Arte, Impressão, Acabamento e Produção concluída.
+- [x] Registrar movimentações de etapa, responsável, tempo de produção, prioridade e atrasos da OS.
+- [x] Criar Kanban de Expedição: Aguardando, Separação, Pronto e Entregue, com responsável e data/hora de entrega.
+- [x] Criar controle de materiais com estoque, dimensões, custo por m², desperdício, fornecedor e estoque mínimo.
+- [x] Calcular consumo, custo e baixa de estoque de materiais por OS, preservando valores históricos.
+- [x] Criar metas e ranking de vendedores com gestão exclusiva de Gestor e Supervisor.
+- [x] Criar dashboards por perfil para Gestor, Supervisor, Vendedor e Operadores.
+- [x] Criar busca, filtros, alertas de prazo/estoque e histórico de alterações.
+- [x] Adicionar testes de permissões, fluxos de OS, consumo de materiais e regras de cálculo.
+- [x] Adicionar e exibir largura e comprimento nos materiais cadastrados.
+- [x] Diferenciar a composição dos dashboards por papel, ocultando indicadores globais de operadores.
+- [x] Adicionar filtros funcionais aos módulos de OS, Produção, Expedição e Materiais.
+- [x] Cobrir os procedimentos de OS, movimentação e consumo de material com testes de integração.
+- [x] Adicionar gestão editável de comissões, regras de preço e parâmetros comerciais na Administração.
+- [x] Adicionar filtros explícitos por prioridade, atraso e etapa em OS, Produção e Expedição.
+- [x] Cobrir negação de permissão, etapa inválida e estoque insuficiente nos procedimentos da gráfica.
+- [x] Validar interface responsiva, operações principais e criar o checkpoint da nova entrega.
+- [x] Definir o layout e os dados de orçamento e Ordem de Serviço em PDF.
+- [x] Implementar geração de PDF para orçamento e OS a partir dos dados persistidos.
+- [x] Adicionar ações de download de PDF nos fluxos comerciais e de OS.
+- [x] Inserir botões de orçamento e OS em PDF diretamente na tela de Ordens de Serviço.
+- [x] Inserir acesso aos documentos PDF no fluxo Comercial.
+- [x] Testar a geração dos documentos e criar o checkpoint da entrega.
+- [x] Reforçar a opacidade, o contraste e a legibilidade do formulário de criação de OS.
+- [x] Validar visualmente a criação de OS em desktop e criar o checkpoint da melhoria.
+- [x] Abrir o modal de Nova OS por URL de verificação e confirmar a nova superfície opaca.
+- [x] Mapear os botões principais do dashboard e definir suas abas de destino.
+- [x] Aplicar efeitos de brilho, escala e deslocamento nos botões principais.
+- [x] Garantir navegação direta para Produção, OS, Expedição e documentos conforme a ação selecionada.
+- [x] Validar visualmente as interações e criar o checkpoint da atualização.
+- [x] Adicionar atalho principal do dashboard para a aba Documentos PDF.
+- [x] Confirmar a navegação dos indicadores principais antes de salvar a atualização.
+- [x] Investigar por que o Gestor não consegue alterar o cargo de outros usuários.
+- [x] Corrigir o salvamento de cargos e permissões na Administração.
+- [x] Testar a alteração de perfil de outro usuário e criar o checkpoint da correção.
+- [x] Impedir que a sincronização de login substitua cargos administrativos por vendedor.
+- [x] Definir KPIs, ranking e comparativos de desempenho para a visão de Supervisor.
+- [x] Criar agregações de vendedores e evolução de vendas para análise gerencial.
+- [x] Construir dashboard exclusivo do Supervisor com gráficos e resumos por vendedor.
+- [x] Testar os indicadores analíticos, validar a visualização e criar o checkpoint da entrega.
+- [x] Cobrir em teste os resumos de vendedores, metas e tendência diária do Supervisor.
+- [x] Validar em teste o progresso e o atingimento das metas por vendedor.
+- [x] Definir níveis de risco para metas de vendedores conforme progresso e tempo restante do mês.
+- [x] Implementar alertas visuais automáticos e detalhamento de vendedores em risco no painel de Supervisor.
+- [x] Testar os critérios de alerta, validar a interface e criar o checkpoint da atualização.
+- [x] Revisar a ortografia e o conteúdo dos PDFs de orçamento e Ordem de Serviço.
+- [x] Reformular o layout dos PDFs com cabeçalho, seções, tabela de informações e rodapé profissional.
+- [x] Validar os PDFs baixados e criar o checkpoint da melhoria.

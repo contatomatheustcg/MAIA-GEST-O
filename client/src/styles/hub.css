@@ -1,0 +1,157 @@
+/*
+ * Hub — Central de Sistemas.
+ * Estilos isolados sob .hub-scope para não vazar nem colidir com o restante
+ * do app (que já define .card/.badge/.btn com outra identidade visual).
+ */
+
+.hub-scope {
+  --hub-background: #eef1f5;
+  --hub-foreground: #1d1d1f;
+  --hub-card: rgba(255, 255, 255, 0.68);
+  --hub-primary: #0891b2;
+  --hub-primary-foreground: #ffffff;
+  --hub-muted: rgba(120, 120, 128, 0.08);
+  --hub-muted-foreground: #6e6e73;
+  --hub-accent: rgba(8, 145, 178, 0.1);
+  --hub-accent-foreground: #0891b2;
+  --hub-border: rgba(0, 0, 0, 0.07);
+  --hub-radius-lg: 1.5rem;
+  --hub-radius-md: 1.125rem;
+  --hub-radius-sm: 0.75rem;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--hub-background);
+  color: var(--hub-foreground);
+}
+
+.dark .hub-scope {
+  --hub-background: #121417;
+  --hub-foreground: #f2f2f4;
+  --hub-card: rgba(30, 32, 36, 0.68);
+  --hub-primary: #22b8d8;
+  --hub-primary-foreground: #0b0e11;
+  --hub-muted: rgba(255, 255, 255, 0.06);
+  --hub-muted-foreground: #9a9aa2;
+  --hub-accent: rgba(34, 184, 216, 0.16);
+  --hub-accent-foreground: #4fd2ec;
+  --hub-border: rgba(255, 255, 255, 0.09);
+}
+
+.hub-scope::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 30rem at 8% -6%, rgba(8, 145, 178, 0.16), transparent 60%),
+    radial-gradient(34rem 28rem at 96% 8%, rgba(94, 130, 244, 0.12), transparent 60%),
+    radial-gradient(40rem 32rem at 50% 108%, rgba(255, 150, 100, 0.08), transparent 60%),
+    var(--hub-background);
+}
+
+.hub-card {
+  background: var(--hub-card);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--hub-radius-lg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 1px 1px rgba(30, 41, 59, 0.03), 0 12px 32px -12px rgba(30, 41, 59, 0.14);
+}
+
+.hub-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.hub-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(8, 145, 178, 0.32);
+  box-shadow: 0 1px 1px rgba(30, 41, 59, 0.03), 0 20px 40px -14px rgba(8, 145, 178, 0.22);
+}
+
+/* Cards de "Meus acessos": ao passar o mouse, uma mancha colorida (na cor
+   do sistema) cresce a partir do ícone e o card sobe/aumenta um pouco. */
+.hub-card-hover-featured {
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.hub-card-hover-featured:hover {
+  border-color: rgba(8, 145, 178, 0.35);
+  box-shadow: 0 1px 1px rgba(30, 41, 59, 0.04), 0 30px 60px -20px rgba(8, 145, 178, 0.32);
+}
+
+.hub-icon-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--hub-radius-sm);
+  background: var(--hub-muted);
+  color: var(--hub-muted-foreground);
+  border: 1px solid var(--hub-border);
+}
+.hub-icon-tile-accent {
+  background: var(--hub-accent);
+  color: var(--hub-accent-foreground);
+  border-color: rgba(8, 145, 178, 0.24);
+}
+
+.hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.hub-badge-neutral { background: var(--hub-muted); color: var(--hub-muted-foreground); }
+.hub-badge-info { background: var(--hub-accent); color: var(--hub-accent-foreground); }
+.hub-badge-success { background: rgba(48, 209, 88, 0.12); color: #1f9a44; }
+.hub-badge-warning { background: rgba(255, 159, 10, 0.12); color: #c1740a; }
+.hub-badge-danger { background: rgba(255, 69, 58, 0.1); color: #d6362b; }
+
+.hub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+  white-space: nowrap;
+}
+.hub-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.hub-btn-primary {
+  background: linear-gradient(180deg, #0ea5c4, #0891b2);
+  color: var(--hub-primary-foreground);
+  box-shadow: 0 1px 1px rgba(8, 145, 178, 0.2), 0 10px 22px -8px rgba(8, 145, 178, 0.55);
+}
+.hub-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 1px 1px rgba(8, 145, 178, 0.25), 0 14px 28px -8px rgba(8, 145, 178, 0.6);
+}
+
+.hub-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--hub-muted-foreground);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+.hub-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--hub-foreground);
+  box-shadow: 0 6px 16px -8px rgba(30, 41, 59, 0.2);
+}
+
+.hub-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.hub-no-scrollbar::-webkit-scrollbar { display: none; }

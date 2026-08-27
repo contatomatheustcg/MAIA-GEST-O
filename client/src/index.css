@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/hub.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: "Nexa";
+  src: url("/fonts/Nexa-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nexa";
+  src: url("/fonts/Nexa-Heavy.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: "Nexa", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 5px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1.15rem;
+  --background: oklch(0.985 0.008 205);
+  --foreground: oklch(0.23 0.035 239);
+  --card: oklch(1 0 0 / 86%);
+  --card-foreground: oklch(0.23 0.035 239);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23 0.035 239);
+  --primary: oklch(0.55 0.16 220);
+  --primary-foreground: oklch(0.985 0.008 205);
+  --secondary: oklch(0.94 0.03 194);
+  --secondary-foreground: oklch(0.29 0.075 220);
+  --muted: oklch(0.95 0.015 220);
+  --muted-foreground: oklch(0.49 0.045 235);
+  --accent: oklch(0.94 0.05 25);
+  --accent-foreground: oklch(0.36 0.09 22);
+  --destructive: oklch(0.61 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.87 0.025 213 / 70%);
+  --input: oklch(0.87 0.025 213 / 80%);
+  --ring: oklch(0.56 0.16 220);
+  --sidebar: oklch(0.98 0.01 205 / 87%);
+  --sidebar-foreground: oklch(0.25 0.04 239);
+  --sidebar-primary: oklch(0.55 0.16 220);
+  --sidebar-primary-foreground: oklch(0.985 0.008 205);
+  --sidebar-accent: oklch(0.93 0.04 200);
+  --sidebar-accent-foreground: oklch(0.28 0.08 220);
+  --sidebar-border: oklch(0.86 0.025 213 / 72%);
+  --sidebar-ring: oklch(0.56 0.16 220);
+
+  --grid-line: oklch(0.79 0.03 210 / 23%);
+  --glass-bg: oklch(1 0 0 / 77%);
+  --glass-border: oklch(0.88 0.026 215 / 76%);
+  --glass-shadow: oklch(0.25 0.08 224 / 32%);
+  --dialog-bg-from: oklch(1 0 0 / 99%);
+  --dialog-bg-to: oklch(0.985 0.008 205 / 99%);
+  --dialog-border: oklch(0.78 0.05 213 / 92%);
+  --dialog-shadow: oklch(0.24 0.09 224 / 55%);
+  --dialog-input-bg: oklch(1 0 0);
+  --dialog-input-border: oklch(0.72 0.05 213 / 92%);
+  --dialog-label: oklch(0.25 0.05 230);
+}
+
+.dark {
+  --background: oklch(0.17 0.02 235);
+  --foreground: oklch(0.94 0.015 210);
+  --card: oklch(0.21 0.022 233 / 86%);
+  --card-foreground: oklch(0.94 0.015 210);
+  --popover: oklch(0.19 0.024 233);
+  --popover-foreground: oklch(0.94 0.015 210);
+  --primary: oklch(0.7 0.14 210);
+  --primary-foreground: oklch(0.16 0.02 230);
+  --secondary: oklch(0.28 0.035 196);
+  --secondary-foreground: oklch(0.92 0.02 200);
+  --muted: oklch(0.26 0.02 225);
+  --muted-foreground: oklch(0.66 0.03 220);
+  --accent: oklch(0.32 0.06 25);
+  --accent-foreground: oklch(0.9 0.04 25);
+  --destructive: oklch(0.68 0.19 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.34 0.028 220 / 55%);
+  --input: oklch(0.32 0.028 220 / 60%);
+  --ring: oklch(0.7 0.14 210);
+  --sidebar: oklch(0.19 0.024 232 / 87%);
+  --sidebar-foreground: oklch(0.9 0.015 210);
+  --sidebar-primary: oklch(0.7 0.14 210);
+  --sidebar-primary-foreground: oklch(0.16 0.02 230);
+  --sidebar-accent: oklch(0.27 0.035 205);
+  --sidebar-accent-foreground: oklch(0.88 0.02 205);
+  --sidebar-border: oklch(0.34 0.028 220 / 55%);
+  --sidebar-ring: oklch(0.7 0.14 210);
+
+  --grid-line: oklch(0.4 0.03 215 / 16%);
+  --glass-bg: oklch(0.24 0.025 230 / 72%);
+  --glass-border: oklch(0.38 0.03 220 / 55%);
+  --glass-shadow: oklch(0.04 0.01 230 / 60%);
+  --dialog-bg-from: oklch(0.2 0.025 232 / 99%);
+  --dialog-bg-to: oklch(0.17 0.025 232 / 99%);
+  --dialog-border: oklch(0.35 0.03 220 / 70%);
+  --dialog-shadow: oklch(0.02 0.01 230 / 70%);
+  --dialog-input-bg: oklch(0.22 0.025 230);
+  --dialog-input-border: oklch(0.36 0.03 220 / 70%);
+  --dialog-label: oklch(0.9 0.015 210);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body {
+    @apply bg-background text-foreground;
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [type="button"]:not(:disabled), [type="submit"]:not(:disabled), [type="reset"]:not(:disabled), a[href], select:not(:disabled), input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled) { @apply cursor-pointer; }
+  button { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+  button:active { transform: scale(0.97); }
+}
+
+@layer components {
+  .glass-card { background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: 0 20px 45px -28px var(--glass-shadow); backdrop-filter: blur(18px); }
+  .plane { position: absolute; pointer-events: none; filter: blur(0.2px); transform: skewY(-14deg) rotate(-6deg); }
+  .plane-teal { background: linear-gradient(135deg, oklch(0.78 0.14 190 / 48%), oklch(0.55 0.16 220 / 30%)); }
+  .plane-coral { background: linear-gradient(135deg, oklch(0.84 0.13 35 / 52%), oklch(0.69 0.17 24 / 28%)); }
+  .plane-blue { background: linear-gradient(135deg, oklch(0.72 0.13 240 / 48%), oklch(0.56 0.16 220 / 25%)); }
+  .metric-highlight { background: linear-gradient(135deg, oklch(0.55 0.16 220), oklch(0.64 0.14 194)); color: white; box-shadow: 0 18px 32px -22px oklch(0.43 0.14 220 / 85%); }
+  .metric-action { cursor: pointer; isolation: isolate; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1), border-color 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .metric-action::before { content: ""; position: absolute; z-index: -1; inset: -55% -42%; background: linear-gradient(115deg, transparent 35%, oklch(1 0 0 / 42%) 50%, transparent 65%); transform: translateX(-75%) rotate(8deg); transition: transform 520ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .metric-action:hover { transform: translateY(-5px) scale(1.015) rotate(0.25deg); box-shadow: 0 25px 42px -24px oklch(0.35 0.11 220 / 46%); border-color: oklch(0.66 0.1 204 / 88%); }
+  .metric-action:hover::before, .metric-action:focus-visible::before { transform: translateX(75%) rotate(8deg); }
+  .metric-action:focus-visible { outline: 3px solid oklch(0.61 0.12 214 / 70%); outline-offset: 3px; }
+
+  /* Skeleton de carregamento: formas neutras com um brilho que varre da
+     esquerda pra direita, usado nos cards enquanto os dados chegam. */
+  .skeleton-bone { background: var(--muted); }
+  .skeleton-sheen { position: relative; overflow: hidden; }
+  .skeleton-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 -60%;
+    width: 60%;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 65%), transparent);
+    animation: skeleton-sheen-sweep 1.6s ease-in-out infinite;
+  }
+  @keyframes skeleton-sheen-sweep {
+    0% { transform: translateX(-40%); }
+    100% { transform: translateX(280%); }
+  }
+
+  /* Alça de redimensionar maior e sempre visível (não só no :hover) em modo
+     de edição, pra funcionar em touch — ela só existe no DOM quando o grid
+     está em modo de edição, então isso nunca aparece fora dele. */
+  .editable-card-grid .react-resizable-handle {
+    opacity: 1 !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .editable-card-grid .react-resizable-handle::after {
+    right: 7px !important;
+    bottom: 7px !important;
+    width: 9px !important;
+    height: 9px !important;
+    border-width: 3px !important;
+  }
+
+  .container { width: 100%; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 640px) { .container { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .container { padding-inline: 2rem; max-width: 1440px; } }
+
+  [role="dialog"] {
+    background: linear-gradient(155deg, var(--dialog-bg-from), var(--dialog-bg-to)) !important;
+    border: 1px solid var(--dialog-border) !important;
+    box-shadow: 0 28px 76px -24px var(--dialog-shadow) !important;
+    backdrop-filter: none !important;
+  }
+
+  [role="dialog"] input,
+  [role="dialog"] select,
+  [role="dialog"] textarea {
+    background: var(--dialog-input-bg) !important;
+    border-color: var(--dialog-input-border) !important;
+    box-shadow: inset 0 1px 0 oklch(0.99 0 0 / 40%), 0 1px 2px oklch(0.25 0.08 224 / 10%);
+  }
+
+  [role="dialog"] label { color: var(--dialog-label); font-weight: 650; }
+}
